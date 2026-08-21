@@ -5,63 +5,158 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Cozy Canvas</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 20px; background: #f9f9f9; color: #222; }
-    header { text-align: center; margin: 40px 0; }
-    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto; }
-    .card { background: #fff; border: 1px solid #eee; padding: 16px; border-radius: 12px; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin: 0; padding: 0; background: #f9f9f9; color: #222; }
+    
+    /* Sticky Top Header with Right-Aligned Navigation */
+    header { background: #fff; border-bottom: 1px solid #eee; padding: 16px 32px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+    .brand-title { font-size: 20px; font-weight: bold; }
+    
+    /* Navigation Menu */
+    .nav-menu { display: flex; gap: 24px; align-items: center; list-style: none; margin: 0; padding: 0; }
+    .nav-item { position: relative; }
+    .nav-item a { text-decoration: none; color: #444; font-size: 14px; font-weight: 500; padding: 8px 0; display: block; }
+    .nav-item a:hover { color: #000; }
+    
+    /* Dropdown Menus for Categories and Themes */
+    .dropdown { display: none; position: absolute; right: 0; top: 100%; background: #fff; border: 1px solid #eee; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); padding: 8px 0; min-width: 170px; z-index: 10; }
+    .nav-item:hover .dropdown { display: block; }
+    .dropdown a { padding: 8px 16px; font-size: 13px; color: #555; }
+    .dropdown a:hover { background: #f5f5f5; color: #000; }
+
+    /* Page Layout */
+    .container { max-width: 1100px; margin: 40px auto; padding: 0 20px; }
+    .section-title { text-align: center; margin-bottom: 32px; }
+    
+    /* Gallery Grid */
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+    .card { background: #fff; border: 1px solid #eee; padding: 16px; border-radius: 12px; display: flex; flex-direction: column; justify-content: space-between; }
     .card img { width: 100%; border-radius: 8px; aspect-ratio: 1; object-fit: cover; }
-    .contact-section { max-width: 500px; margin: 60px auto 40px; background: #fff; padding: 24px; border-radius: 12px; border: 1px solid #eee; }
+    .card-info { margin-top: 12px; }
+    .card h3 { margin: 8px 0 4px; font-size: 18px; }
+    .card p { margin: 4px 0; font-size: 13px; color: #666; }
+    
+    /* Card Enquire Button */
+    .enquire-card-btn { width: 100%; margin-top: 14px; padding: 10px; background: #000; color: #fff; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .enquire-card-btn:hover { background: #333; }
+
+    /* Sections */
+    .about-section, .contact-section { background: #fff; padding: 28px; border-radius: 12px; border: 1px solid #eee; margin-top: 50px; }
+    .about-section { max-width: 800px; margin-left: auto; margin-right: auto; text-align: center; }
+    .contact-section { max-width: 500px; margin-left: auto; margin-right: auto; }
+    
     input, textarea, button { width: 100%; margin-top: 12px; padding: 12px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 14px; }
-    button { background: #000; color: #fff; border: none; font-weight: bold; cursor: pointer; }
-    button:hover { background: #333; }
+    .submit-btn { background: #000; color: #fff; border: none; font-weight: bold; cursor: pointer; }
+    .submit-btn:hover { background: #333; }
   </style>
 </head>
 <body>
 
+  <!-- Sticky Top Header with Right-Aligned Menu -->
   <header>
-    <h1>The Cozy Canvas</h1>
-    <p>Original Paintings & Custom Stickers. Send an inquiry below to ask about any piece.</p>
+    <div class="brand-title">The Cozy Canvas</div>
+    <nav>
+      <ul class="nav-menu">
+        <li class="nav-item"><a href="#">Home</a></li>
+        
+        <!-- Categories Dropdown -->
+        <li class="nav-item">
+          <a href="#gallery">Categories ▾</a>
+          <div class="dropdown">
+            <a href="#gallery">Art on Canvas</a>
+            <a href="#gallery">Bookmark</a>
+            <a href="#gallery">Stickers</a>
+            <a href="#gallery">Diary</a>
+          </div>
+        </li>
+        
+        <!-- Theme Dropdown -->
+        <li class="nav-item">
+          <a href="#gallery">Theme ▾</a>
+          <div class="dropdown">
+            <a href="#gallery">Abstract</a>
+            <a href="#gallery">Wildlife</a>
+            <a href="#gallery">God</a>
+          </div>
+        </li>
+        
+        <li class="nav-item"><a href="#about">About</a></li>
+      </ul>
+    </nav>
   </header>
 
-  <main class="gallery">
-    <!-- Item 1: Painting -->
-    <div class="card">
-      <img src="1.png" alt="Painting 1">
-      <h3>Sunset Acrylic</h3>
-      <p>12" x 16" • Acrylic on Canvas</p>
-      <p><strong>Status:</strong> Available</p>
+  <div class="container">
+    <div class="section-title">
+      <h1>Original Artwork & Handcrafted Goods</h1>
+      <p>Browse the collection below. Click "Enquire" on any piece to request details or purchase interest.</p>
     </div>
 
-    <div class="card">
-      <img src="2.png" alt="Painting 2">
-      <h3>Sunset Acrylic</h3>
-      <p>12" x 16" • Acrylic on Canvas</p>
-      <p><strong>Status:</strong> Available</p>
-    </div>
-
-    <!-- Item 2: Sticker -->
-    <div class="card">
-      <img src="3.png" alt="Sticker Set">
-      <h3>Vinyl Sticker Pack</h3>
-      <p>3" Waterproof Vinyl (Set of 5)</p>
-      <p><strong>Status:</strong> Available</p>
-    </div>
-  </main>
-
-  <!-- Contact Section -->
-  <section class="contact-section">
-    <h2>Inquire About Artwork</h2>
-    <form action="https://api.web3forms.com/submit" method="POST">
-      <input type="hidden" name="access_key" value="7922a0c9-e80c-49de-ab5e-22efa456ffaa">
+    <!-- Gallery Grid -->
+    <main class="gallery" id="gallery">
       
-      <input type="text" name="name" placeholder="Your Name" required>
-      <input type="email" name="email" placeholder="Your Email Address" required>
-      <input type="text" name="artwork" placeholder="Which artwork are you inquiring about?" required>
-      <textarea name="message" rows="4" placeholder="Your message..." required></textarea>
+      <!-- Artwork Item 1 -->
+      <div class="card">
+        <div>
+          <img src="your-painting-filename.jpg" alt="Sunset Acrylic">
+          <div class="card-info">
+            <h3>Sunset Acrylic</h3>
+            <p><strong>Category:</strong> Art on Canvas | <strong>Theme:</strong> Abstract</p>
+            <p>12" x 16" • Acrylic on Canvas</p>
+            <p><strong>Status:</strong> Available</p>
+          </div>
+        </div>
+        <button class="enquire-card-btn" onclick="inquireArtwork('Sunset Acrylic')">Enquire About This Piece</button>
+      </div>
+
+      <!-- Artwork Item 2 -->
+      <div class="card">
+        <div>
+          <img src="your-sticker-filename.png" alt="Vinyl Sticker Set">
+          <div class="card-info">
+            <h3>Vinyl Sticker Set</h3>
+            <p><strong>Category:</strong> Stickers | <strong>Theme:</strong> Wildlife</p>
+            <p>3" Waterproof Vinyl (Set of 5)</p>
+            <p><strong>Status:</strong> Available</p>
+          </div>
+        </div>
+        <button class="enquire-card-btn" onclick="inquireArtwork('Vinyl Sticker Set')">Enquire About This Piece</button>
+      </div>
+
+    </main>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+      <h2>About The Cozy Canvas</h2>
+      <p>Welcome! Each piece here—from original canvas paintings to custom bookmarks, stickers, and diaries—is handcrafted with care. Browse through our themes and categories, and feel free to submit an inquiry for available artwork or custom commissions.</p>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact-section" id="contact">
+      <h2>Inquire About Artwork</h2>
+      <form action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="7922a0c9-e80c-49de-ab5e-22efa456ffaa">
+        
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email Address" required>
+        <input type="text" id="artwork-input" name="artwork" placeholder="Which artwork are you inquiring about?" required>
+        <textarea name="message" rows="4" placeholder="Your message..." required></textarea>
+        
+        <button type="submit" class="submit-btn">Send Inquiry</button>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    function inquireArtwork(title) {
+      // Auto fill the item title in the form input field
+      const artworkInput = document.getElementById('artwork-input');
+      artworkInput.value = title;
       
-      <button type="submit">Send Message</button>
-    </form>
-  </section>
+      // Smoothly scroll down to the inquiry form
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
 
 </body>
 </html>
